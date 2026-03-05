@@ -38,6 +38,10 @@ public class PaymentOrder {
     @Column(nullable = false, length = 20)
     private OrderStatus status;
 
+    // Beneficiario de la orden
+    @Column(nullable = false)
+    private String beneficiary;
+
     // Datos de factura adjunta (referencia a storage)
     @Column(name = "invoice_object_key", length = 512)
     private String invoiceObjectKey;
@@ -48,6 +52,10 @@ public class PaymentOrder {
     @Column(name = "invoice_content_type", length = 120)
     private String invoiceContentType;
 
+    // URL pública de la factura (para descarga)
+    @Column(name = "invoice_url", length = 1024)
+    private String invoiceUrl;
+
     // Auditoría
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -55,14 +63,18 @@ public class PaymentOrder {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "created_by_user_id")
-    private Long createdByUserId;
+    // Relación con usuario que creó la orden
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id")
+    private AppUser createdBy;
 
     @Column(name = "approved_at")
     private LocalDateTime approvedAt;
 
-    @Column(name = "approved_by_user_id")
-    private Long approvedByUserId;
+    // Relación con usuario que aprobó/rechazó la orden
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "approved_by_user_id")
+    private AppUser approvedBy;
 
     @Column(name = "rejected_at")
     private LocalDateTime rejectedAt;
